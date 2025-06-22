@@ -14,4 +14,16 @@ instance.interceptors.request.use(config => {
   return config;
 });
 
+export const createPortfolio = async (portfolioTitle, portfolioDescription, imageUrls) => {
+  await axios.post('http://localhost:5000/api/portfolio', {
+    title: portfolioTitle,
+    description: portfolioDescription,
+    images: imageUrls
+  }, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem('fashionaryToken')}`
+    }
+  });
+};
+
 export default instance;

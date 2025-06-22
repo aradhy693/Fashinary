@@ -1,6 +1,6 @@
 'use client'
 import React, { useState } from 'react';
-import Postcard from '../ui/Postcard';
+import Postcard from '../ui/PostCard';
 
 const PostsSection = ({ setShowPostModal }) => {
   const [isLiked, setIsLiked] = useState(false);

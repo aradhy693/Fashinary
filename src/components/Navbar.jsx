@@ -1,205 +1,129 @@
-// src/components/Navbar.jsx
 'use client';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
-import Button from '@/components/ui/Button';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { Menu, Transition } from '@headlessui/react';
+import Image from 'next/image';
+import axios from 'axios';
 
-export default function Navbar() {
-  const pathname = usePathname();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+const Navbar = () => {
+  const router = useRouter();
   const [user, setUser] = useState(null);
 
-  // Check authentication from localStorage
+  // Load user from localStorage and fetch profile
   useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('fashionaryToken');
-      const userData = localStorage.getItem('fashionaryUser');
-      if (token && userData) {
-        setUser(JSON.parse(userData));
-      } else {
-        setUser(null);
-      }
+    const token = localStorage.getItem('fashionaryToken');
+    if (token) {
+      fetchUserProfile(token);
     }
   }, []);
 
-  const isAuthenticated = !!user;
-
-  const navLinks = [
-    { name: 'Home', href: '/' },
-    { name: 'Feed', href: '/feed' },
-    { name: 'Explore', href: '/explore' },
-    ...(isAuthenticated ? [{ name: 'Portfolio', href: '/dashboard/portfolio' }] : []),
-  ];
+  const fetchUserProfile = async (token) => {
+    try {
+      const response = await axios.get('/api/auth/me', {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      setUser(response.data.user);
+    } catch (error) {
+      console.error('User fetch failed', error);
+      setUser(null);
+      localStorage.removeItem('fashionaryToken');
+    }
+  };
 
   const handleLogout = () => {
     localStorage.removeItem('fashionaryToken');
-    localStorage.removeItem('fashionaryUser');
-    window.location.href = '/';
+    setUser(null);
   };
 
+  // Use this function for the Get Started button
+  const handleNavigateToAuth = () => {
+    router.push('/auth');
+  };
+
+  const isLoggedIn = !!user;
+
   return (
-    <header className="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
-      <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center space-x-2">
-            <span className="text-2xl font-bold text-purple-600">FashionConnect</span>
-          </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`${
-                  pathname === link.href
-                    ? 'text-purple-600 font-medium'
-                    : 'text-gray-600 hover:text-purple-500'
-                } transition-colors`}
-              >
-                {link.name}
-              </Link>
-            ))}
-          </div>
-
-          {/* Auth Section */}
-          <div className="flex items-center space-x-4">
-            {isAuthenticated ? (
-              <div className="relative group">
-                <button className="flex items-center space-x-2">
-                  <img
-                    src={user?.profile?.avatar || '/default-avatar.jpg'}
-                    alt="Profile"
-                    className="w-8 h-8 rounded-full object-cover"
-                  />
-                  <span className="text-gray-600">{user?.username}</span>
-                </button>
-                
-                {/* Profile Dropdown */}
-                <div className="hidden group-hover:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg py-2">
-                  <Link
-                    href="/dashboard"
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                  >
-                    Dashboard
-                  </Link>
-                  <Link
-                    href={`/user/${user?.username}`}
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                  >
-                    Profile
-                  </Link>
-                  <Link
-                    href="/settings"
-                    className="block px-4 py-2 text-gray-700 hover:bg-gray-100"
-                  >
-                    Settings
-                  </Link>
-                  <button
-                    className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
-                    onClick={handleLogout}
-                  >
-                    Logout
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                <Link href="/auth">
-                  <Button variant="secondary">Sign In</Button>
-                </Link>
-                <Link href="/auth?mode=signup">
-                  <Button>Get Started</Button>
-                </Link>
-              </>
-            )}
-
-            {/* Mobile Menu Button */}
-            <button
-              className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100"
-              onClick={() => setIsMenuOpen(!isMenuOpen)}
-            >
-              <svg
-                className="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                {isMenuOpen ? (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                ) : (
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                )}
-              </svg>
-            </button>
-          </div>
+    <header className="flex flex-wrap lg:justify-start lg:flex-nowrap z-50 w-full py-4 bg-white shadow-sm">
+      <nav className="max-w-7xl w-full flex flex-wrap justify-between items-center px-4 md:px-6 lg:px-8 mx-auto">
+        {/* Logo Section */}
+        <div className="flex items-center">
+          <a href="/" className="flex items-center focus:outline-none">
+            <Image
+              src="/logo2.png"
+              alt="Company Logo"
+              width={400}
+              height={100}
+              className="h-auto w-40"
+            />
+          </a>
         </div>
 
-        {/* Mobile Menu */}
-        {isMenuOpen && (
-          <div className="md:hidden pb-4 space-y-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                href={link.href}
-                className={`block px-4 py-2 ${
-                  pathname === link.href
-                    ? 'text-purple-600 font-medium'
-                    : 'text-gray-600 hover:bg-gray-50'
-                } rounded-lg`}
-                onClick={() => setIsMenuOpen(false)}
+        {/* Auth Section */}
+        <div className="flex items-center gap-4">
+          {!isLoggedIn ? (
+            <>
+              <div className="lg:hidden flex items-center gap-2">
+                <button
+                  onClick={handleNavigateToAuth}
+                  className="p-2 px-3 bg-[#6A0DAD] hover:bg-[#5e0ba3] text-white rounded-full transition-colors"
+                >
+                  Get Started
+                </button>
+              </div>
+              <div className="hidden lg:flex items-center gap-3">
+                <button
+                  onClick={handleNavigateToAuth}
+                  className="px-6 py-2 text-sm font-medium bg-[#6A0DAD] hover:bg-[#5e0ba3] text-white rounded-full transition-colors shadow-sm"
+                >
+                  Get Started
+                </button>
+              </div>
+            </>
+          ) : (
+            <Menu as="div" className="relative">
+              <Menu.Button className="flex items-center focus:outline-none">
+                <div className="w-10 h-10 rounded-full bg-gray-100 border-2 border-transparent hover:border-[#6A0DAD] overflow-hidden transition-all">
+                  <Image
+                    src={user?.avatar || '/avatar-placeholder.jpg'}
+                    alt="User avatar"
+                    width={40}
+                    height={40}
+                    className="object-cover w-full h-full"
+                  />
+                </div>
+              </Menu.Button>
+
+              <Transition
+                enter="transition ease-out duration-100"
+                enterFrom="transform opacity-0 scale-95"
+                enterTo="transform opacity-100 scale-100"
+                leave="transition ease-in duration-75"
+                leaveFrom="transform opacity-100 scale-100"
+                leaveTo="transform opacity-0 scale-95"
               >
-                {link.name}
-              </Link>
-            ))}
-            <div className="border-t pt-2 mt-2">
-              {isAuthenticated ? (
-                <>
-                  <Link
-                    href="/dashboard"
-                    className="block px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-lg"
-                  >
-                    Dashboard
-                  </Link>
-                  <button
-                    className="block w-full text-left px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-lg"
-                    onClick={handleLogout}
-                  >
-                    Logout
-                  </button>
-                </>
-              ) : (
-                <>
-                  <Link
-                    href="/auth"
-                    className="block px-4 py-2 text-gray-600 hover:bg-gray-50 rounded-lg"
-                  >
-                    Sign In
-                  </Link>
-                  <Link
-                    href="/auth?mode=signup"
-                    className="block px-4 py-2 text-purple-600 hover:bg-gray-50 rounded-lg"
-                  >
-                    Create Account
-                  </Link>
-                </>
-              )}
-            </div>
-          </div>
-        )}
+                <Menu.Items className="absolute right-0 mt-2 w-48 origin-top-right bg-white rounded-lg shadow-lg py-2 ring-1 ring-black ring-opacity-5 focus:outline-none">
+                  <Menu.Item>
+                    {({ active }) => (
+                      <button
+                        onClick={handleLogout}
+                        className={`${
+                          active ? 'bg-gray-50' : ''
+                        } w-full px-4 py-2.5 text-left text-sm text-gray-700`}
+                      >
+                        Logout
+                      </button>
+                    )}
+                  </Menu.Item>
+                </Menu.Items>
+              </Transition>
+            </Menu>
+          )}
+        </div>
       </nav>
     </header>
   );
-}
+};
+
+export default Navbar;

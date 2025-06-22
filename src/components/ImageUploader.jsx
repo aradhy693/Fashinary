@@ -8,12 +8,17 @@ const ImageUploader = ({ onUpload }) => {
   const handleFileChange = (e) => {
     const file = e.target.files[0];
     if (file) {
+      // Generate preview
       const reader = new FileReader();
       reader.onloadend = () => {
         setPreview(reader.result);
-        onUpload(file);
       };
       reader.readAsDataURL(file);
+
+      // Notify parent about file selection
+      if (typeof onUpload === 'function') {
+        onUpload(file);
+      }
     }
   };
 
@@ -46,3 +51,5 @@ const ImageUploader = ({ onUpload }) => {
     </div>
   );
 };
+
+export default ImageUploader;

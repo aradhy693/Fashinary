@@ -2,7 +2,7 @@ import { useState } from 'react';
 import PortfolioGrid from '@/components/ui/PortfolioGrid';
 import PostGrid from '@/components/ui/PostGrid';
 
-const ProfileTabs = ({ aboutContent, contactInfo, portfolios, posts }) => {
+export default function ProfileTabs({ aboutContent, contactInfo, portfolios, posts }) {
   const [activeTab, setActiveTab] = useState('about');
   const tabs = ['about', 'portfolio', 'posts', 'contact'];
 
@@ -43,4 +43,4 @@ const ProfileTabs = ({ aboutContent, contactInfo, portfolios, posts }) => {
       </div>
     </div>
   );
-};
+}

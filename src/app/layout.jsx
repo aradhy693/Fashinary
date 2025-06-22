@@ -4,6 +4,7 @@ import "./globals.css";
 import ToasterProvider from "../components/ToasterProvider";
 import { ErrorBoundary } from "../components/ErrorBoundary";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -21,9 +22,10 @@ export default function RootLayout({ children }) {
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ErrorBoundary>
           <div className="min-h-screen bg-gray-50">
-            <main className="container mx-auto px-4 py-8">
+            <main className=" mx-auto ">
               <Navbar/>
               {children}
+              <Footer/>
             </main>
             <ToasterProvider />
           </div>

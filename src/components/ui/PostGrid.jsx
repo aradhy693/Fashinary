@@ -1,6 +1,6 @@
 import PostCard from '@/components/ui/PostCard';
 
-const PostGrid = ({ posts }) => {
+export default function PostGrid({ posts }) {
   if (!posts?.length) return (
     <div className="text-center text-gray-500 py-8">
       No posts available
@@ -18,4 +18,4 @@ const PostGrid = ({ posts }) => {
       ))}
     </div>
   );
-};
+}

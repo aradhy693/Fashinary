@@ -1,6 +1,6 @@
 'use client'
 import React from 'react';
-import Portfoliogrid from '../ui/Portfoliogrid';
+import Portfoliogrid from '../ui/PortfolioGrid';
 
 const PortfolioSection = ({ setShowPortfolioModal }) => {
   const portfolioImages = [

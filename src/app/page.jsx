@@ -1,91 +1,108 @@
-import React from 'react';
+import Link from 'next/link';
+import { Brush, Sparkles, Palette, CheckCircle } from 'lucide-react';
 
-const page = () => {
+export default function Home() {
   return (
-    <div className="bg-[#F7F7F7] text-[#1E1E1E] min-h-screen">
+    <div className="bg-white">
       {/* Hero Section */}
-      <section className="max-w-4xl mx-auto mt-20 text-center px-6">
-        <h1 className="text-4xl sm:text-5xl font-extrabold text-[#2B2D42] leading-tight mb-4">
-          Build Your Fashion Portfolio. Beautifully.
-        </h1>
-        <p className="text-[#4B4B4B] text-lg mb-8">
-          Showcase your creativity on a platform designed just for fashion designers — clean, professional, and ready to share.
-        </p>
-        <div className="flex justify-center space-x-4">
-          <button className="bg-[#FF6B6B] hover:bg-[#e85c5c] text-white text-sm font-semibold px-6 py-3 rounded-md transition">
-            Create Your Portfolio
-          </button>
-          <button className="text-[#4B4B4B] text-sm underline hover:text-[#2B2D42] transition">
-            Get Started Free
-          </button>
-        </div>
-      </section>
+      <section className="relative bg-gradient-to-br from-purple-50 to-pink-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+          <div className="max-w-3xl text-center mx-auto">
+            <h1 className="text-4xl font-bold text-gray-900 md:text-5xl lg:text-6xl leading-tight mb-6">
+              Craft Your Fashion Legacy
+              <span className="block mt-4 bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">
+                Connect ∙ Inspire ∙ Grow
+              </span>
+            </h1>
 
-      {/* Why Fashionary */}
-      <section className="max-w-3xl mx-auto mt-20 text-center px-6">
-        <p className="text-[#4B4B4B] text-lg">
-          Instagram shows your work, but Fashionary <strong>elevates</strong> it. Our platform gives fashion designers the tools to build a <strong>professional online presence</strong> — not just social visibility, but structured portfolios, custom profiles, and contact forms tailored to your creative identity.
-        </p>
-      </section>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto mb-8">
+              The global stage for fashion innovators to showcase collections,
+              collaborate with creatives, and accelerate their careers.
+            </p>
 
-      {/* Key Features */}
-      <section className="mt-24 max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 text-center">
-          <div>
-            <h3 className="text-xl font-semibold text-[#2B2D42] mb-2">🖼️ Upload Your Work</h3>
-            <p className="text-[#4B4B4B] text-sm">Drag and drop your designs — quick, clean, and cloud-optimized.</p>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold text-[#2B2D42] mb-2">👤 Custom Designer Profile</h3>
-            <p className="text-[#4B4B4B] text-sm">Add your bio, links, and personal style to a public profile that reflects <em>you</em>.</p>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold text-[#2B2D42] mb-2">🔗 Share Instantly</h3>
-            <p className="text-[#4B4B4B] text-sm">Share your portfolio link with clients, collaborators, or social media followers.</p>
-          </div>
-          <div>
-            <h3 className="text-xl font-semibold text-[#2B2D42] mb-2">📬 Contact Form Built In</h3>
-            <p className="text-[#4B4B4B] text-sm">Let clients reach out without sharing your email. Secure and spam-protected.</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link
+                href="/auth"
+                className="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
+              >
+                Start Your Journey
+                <Sparkles className="ml-2 w-5 h-5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section className="mt-24 max-w-4xl mx-auto text-center px-6">
-        <h2 className="text-3xl font-extrabold text-[#2B2D42] mb-6">Start Showcasing in Minutes</h2>
-        <ol className="space-y-4 text-[#4B4B4B] text-lg">
-          <li><strong>1.</strong> Sign up with email</li>
-          <li><strong>2.</strong> Upload your fashion work</li>
-          <li><strong>3.</strong> Get a public portfolio link instantly</li>
-        </ol>
-      </section>
 
-      {/* Portfolio Preview */}
-      <section className="mt-24 max-w-5xl mx-auto text-center px-6">
-        <h2 className="text-3xl font-extrabold text-[#2B2D42] mb-4">Designs That Speak for Themselves</h2>
-        <p className="text-[#4B4B4B] text-base mb-8">
-          See how other fashion creatives are using Fashionary to present their work with confidence and clarity.
-        </p>
-        {/* Placeholder for images or DALL·E gallery */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-lg shadow-md aspect-square"></div>
-          <div className="bg-white rounded-lg shadow-md aspect-square"></div>
-          <div className="bg-white rounded-lg shadow-md aspect-square"></div>
+      {/* Features Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 md:text-4xl lg:text-5xl mb-4">
+              Designed for Creative Success
+            </h2>
+            <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+              Everything you need to build and grow your fashion brand
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-6 bg-white rounded-2xl transition-all hover:transform hover:-translate-y-2">
+              <div className="w-14 h-14 bg-purple-50 rounded-xl flex items-center justify-center mb-6">
+                <Brush className="w-7 h-7 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">Digital Portfolio</h3>
+              <p className="text-gray-600">
+                Create stunning portfolio pages with smart layouts and
+                immersive media galleries.
+              </p>
+            </div>
+
+            <div className="p-6 bg-white rounded-2xl transition-all hover:transform hover:-translate-y-2">
+              <div className="w-14 h-14 bg-pink-50 rounded-xl flex items-center justify-center mb-6">
+                <Palette className="w-7 h-7 text-pink-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">Trend Analytics</h3>
+              <p className="text-gray-600">
+                Real-time insights into trending styles, colors, and
+                materials in the fashion world.
+              </p>
+            </div>
+
+            <div className="p-6 bg-white rounded-2xl transition-all hover:transform hover:-translate-y-2">
+              <div className="w-14 h-14 bg-blue-50 rounded-xl flex items-center justify-center mb-6">
+                <Sparkles className="w-7 h-7 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-3">Collaboration Hub</h3>
+              <p className="text-gray-600">
+                Connect with photographers, models, and agencies to
+                bring your visions to life.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Final CTA */}
-      <section className="mt-32 bg-white py-16 text-center px-6 shadow-inner">
-        <h2 className="text-3xl font-extrabold text-[#2B2D42] mb-4">Ready to Own Your Creative Identity?</h2>
-        <p className="text-[#4B4B4B] mb-6 text-lg">
-          Join the growing community of designers turning their style into a brand.
-        </p>
-        <button className="bg-[#FF6B6B] hover:bg-[#e85c5c] text-white text-sm font-semibold px-6 py-3 rounded-md transition">
-          Create Your Free Portfolio
-        </button>
+      {/* CTA Section */}
+      <section className="bg-gradient-to-r from-purple-600 to-pink-600 text-white py-20">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-2xl mx-auto">
+            <h2 className="text-3xl font-bold mb-6 md:text-4xl">
+              Ready to Revolutionize Your Fashion Career?
+            </h2>
+            <p className="text-lg mb-8 opacity-90">
+              Join thousands of designers already growing their brands on FashionConnect
+            </p>
+            <Link
+              href="/sign-up"
+              className="inline-flex items-center justify-center px-8 py-3.5 text-base font-semibold text-purple-600 bg-white hover:bg-gray-50 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
+              Get Started
+              <CheckCircle className="ml-2 w-5 h-5" />
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );
-};
-
-export default page;
+}

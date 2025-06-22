@@ -50,7 +50,7 @@ const PortfolioModal = ({ onClose }) => {
         imageUrls.push(url);
       }
 
-      await axios.post('/api/portfolio', {
+      await axios.post('http://localhost:5000/api/portfolio', {
         title: portfolioTitle,
         description: portfolioDescription,
         images: imageUrls

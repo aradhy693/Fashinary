@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
+import { FaHeart, FaRegHeart, FaShareAlt } from 'react-icons/fa';
 
 const PostCard = ({ post }) => {
   const [likes, setLikes] = useState(post.likes || 0);
@@ -31,49 +32,54 @@ const PostCard = ({ post }) => {
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
-      <div className="flex items-center p-4">
+    <div className="bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 ease-in-out overflow-hidden">
+      {/* Header */}
+      <div className="flex items-center px-5 py-4">
         <img
           src={post.user?.profile?.avatar || '/default-avatar.jpg'}
           alt={post.user?.username}
-          className="w-12 h-12 rounded-full object-cover"
+          className="w-12 h-12 rounded-full object-cover border-2 border-gray-100 shadow-sm"
         />
-        <div className="ml-3">
-          <p className="font-semibold">{post.user?.username}</p>
+        <div className="ml-4">
+          <p className="font-semibold text-gray-800">{post.user?.username}</p>
           {post.user?.expertise?.[0] && (
-            <p className="text-sm text-gray-500 capitalize">
+            <p className="text-xs text-gray-500 capitalize">
               {post.user.expertise[0]}
             </p>
           )}
         </div>
       </div>
+
+      {/* Image */}
       {post.image && (
         <img
           src={post.image}
           alt={post.title}
-          className="w-full object-cover"
-          style={{ maxHeight: 240 }}
+          className="w-full object-cover max-h-60 transition duration-300 ease-in-out hover:scale-105"
         />
       )}
-      <div className="px-6 py-6">
-        <p className="text-gray-700 text-center text-sm mb-5 tracking-wide max-w-md mx-auto">
+
+      {/* Description */}
+      <div className="px-6 py-5">
+        <p className="text-gray-700 text-sm text-center tracking-wide mb-4">
           {post.description}
         </p>
-        <div className="flex justify-center">
+
+        {/* Action Buttons */}
+        <div className="flex justify-center space-x-4">
           <button
             onClick={handleLike}
-            className={`flex items-center space-x-2 border border-gray-300 text-gray-700 text-sm font-semibold rounded-full px-6 py-3 hover:bg-gray-100 transition ${isLiked ? 'text-red-500' : ''}`}
-            type="button"
+            className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-red-500 transition"
           >
-            <span>♥ {likes}</span>
+            {isLiked ? <FaHeart className="text-red-500" /> : <FaRegHeart />}
+            <span>{likes}</span>
           </button>
           <button
             onClick={handleShare}
-            className="flex items-center space-x-2 border border-gray-300 text-gray-700 text-sm font-semibold rounded-full px-6 py-3 hover:bg-gray-100 transition"
-            type="button"
+            className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-blue-500 transition"
           >
+            <FaShareAlt />
             <span>Share</span>
-            <i className="fas fa-share" />
           </button>
         </div>
       </div>

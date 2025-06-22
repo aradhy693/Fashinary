@@ -10,16 +10,16 @@ const Page = () => {
             <div className="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
                 <div className="grid items-center md:grid-cols-2 gap-8 lg:gap-12">
                     {/* Left Content */}
-                    <div>
+                  <div>
                         <p className="inline-block text-sm font-medium bg-clip-text bg-gradient-to-l from-blue-600 to-violet-500 text-transparent">
-                            Fashinory: A vision for 2025
+                            Fashinory:Connect.Create.Inspire 
                         </p>
                         <div className="mt-4 md:mb-12 max-w-2xl">
                             <h1 className="mb-4 font-semibold text-gray-800 text-4xl lg:text-5xl">
-                                Fully customizable rules to match your unique needs
+                                Join the future of Fashion Collaboration
                             </h1>
                             <p className="text-gray-600">
-                                We provide you with a test account that can be set up in seconds.
+                               Create your portfolio, share your process, and connect with designers , brands , and agencires - all in one creative platform. built for the visionaries of 2025.
                             </p>
                         </div>
                     </div>
